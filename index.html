@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VANTA</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(
+                    ellipse at 50% 20%,
+                    #12351b 0%,
+                    #07100a 35%,
+                    #020403 75%
+                );
+            color: white;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(
+                    circle at 10% 80%,
+                    #00ff3320,
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at 90% 15%,
+                    #00ff3325,
+                    transparent 35%
+                );
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .crown {
+            color: #ffffff;
+            font-size: 45px;
+            text-shadow: 0 0 20px #00ff44;
+        }
+
+        h1 {
+            font-size: 55px;
+            letter-spacing: 8px;
+            color: white;
+            text-shadow: 0 0 20px #00ff44;
+        }
+
+        .line {
+            width: 100px;
+            height: 2px;
+            background: #00ff44;
+            margin: 20px auto;
+            box-shadow: 0 0 15px #00ff44;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="crown">♛</div>
+        <h1>VANTA</h1>
+        <div class="line"></div>
+    </div>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VANTA</title>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 35%, #16452b 0%, transparent 45%),
+        #080b09;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .content {
+      padding: 25px;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 48px;
+      letter-spacing: 8px;
+      margin-bottom: 12px;
+      text-shadow: 0 0 20px #28a45b;
+    }
+
+    p {
+      color: #a9b8ad;
+      font-size: 15px;
+    }
+
+    .line {
+      width: 65px;
+      height: 3px;
+      background: #35bd69;
+      margin: 25px auto;
+      border-radius: 10px;
+      box-shadow: 0 0 15px #35bd69;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="content">
+    <h1>VANTA</h1>
+    <div class="line"></div>
+    <p>Добро пожаловать</p>
+    <p>Демонстрационное приложение</p>
+  </main>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+  </script>
+</body>
+</html>
