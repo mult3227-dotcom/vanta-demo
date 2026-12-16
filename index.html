@@ -138,25 +138,138 @@
       border-radius: 10px;
       box-shadow: 0 0 15px #35bd69;
     }
+    .navigation {
+  display: flex;
+  gap: 8px;
+  margin-top: 40px;
+  justify-content: center;
+}
+
+.navigation button {
+  flex: 1;
+  padding: 13px 8px;
+  border: 1px solid #28633d;
+  border-radius: 12px;
+  background: #101b13;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.navigation button:active {
+  background: #24633b;
+}
+.profile-card {
+  margin-top: 25px;
+  padding: 25px;
+  background: rgba(20, 45, 28, 0.7);
+  border: 1px solid #28633d;
+  border-radius: 18px;
+}
+
+.avatar {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #174b2b;
+  color: white;
+  font-size: 30px;
+  box-shadow: 0 0 20px #267a43;
+}
+
+.profile-card h3 {
+  margin-bottom: 15px;
+}
+
+.profile-card p {
+  color: #a9b8ad;
+}
+.setting-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px;
+  margin-top: 15px;
+  background: rgba(20, 45, 28, 0.7);
+  border: 1px solid #28633d;
+  border-radius: 14px;
+  color: white;
+}
+
+.setting-card input {
+  width: 20px;
+  height: 20px;
+  accent-color: #35bd69;
+  cursor: pointer;
+}
   </style>
 </head>
 
 <body>
   <main class="content">
-    <h1>VANTA</h1>
-    <div class="line"></div>
-    <p>Добро пожаловать</p>
-    <p>Демонстрационное приложение</p>
-  </main>
+  <h1>VANTA</h1>
+  <div class="line"></div>
 
+  <section id="home">
+    <h2>Главная</h2>
+    <p>Добро пожаловать в VANTA Demo</p>
+  </section>
+
+  <section id="profile" hidden>
+  <h2>Мой профиль</h2>
+  <div class="profile-card">
+    <div class="avatar">V</div>
+    <h3>Пользователь VANTA</h3>
+    <p>Статус: участник</p>
+    <p>Аккаунт: Demo</p>
+  </div>
+</section>
+
+ <section id="settings" hidden>
+  <h2>Настройки</h2>
+
+  <div class="setting-card">
+    <span>Уведомления</span>
+    <input type="checkbox" id="notifications">
+  </div>
+
+  <div class="setting-card">
+    <span>Демонстрационный режим</span>
+    <input type="checkbox" id="demoMode" checked>
+  </div>
+</section>
+
+  <nav class="navigation">
+    <button onclick="showPage('home')">Главная</button>
+    <button onclick="showPage('profile')">Профиль</button>
+    <button onclick="showPage('settings')">Настройки</button>
+  </nav>
+</main>
   <script>
     const tg = window.Telegram.WebApp;
     tg.ready();
     tg.expand();
+    const user = tg.initDataUnsafe.user;
+
+if (user) {
+  const profileName = document.querySelector("#profile h3");
+  profileName.textContent = user.first_name;
+}
     tg.setHeaderColor("#080b09");
     tg.setBackgroundColor("#080b09");
 
     console.log("VANTA Demo запущено!");
+    function showPage(page) {
+  document.getElementById("home").hidden = true;
+  document.getElementById("profile").hidden = true;
+  document.getElementById("settings").hidden = true;
+
+  document.getElementById(page).hidden = false;
+}
   </script>
 </body>
 </html>
