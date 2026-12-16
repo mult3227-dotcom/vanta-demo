@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VANTA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b09;color:white;font-family:Arial,sans-serif}
+.container{max-width:480px;margin:auto;padding:20px 20px 110px}
+.logo{text-align:center;font-size:37px;font-weight:900;letter-spacing:9px;margin:25px 0 35px;text-shadow:0 0 22px #20d879}
+.page{display:none;animation:appear .25s ease}
+.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.card{background:#111713;border:1px solid #25372c;border-radius:18px;padding:22px;margin-bottom:16px}
+h2{font-size:21px;margin-top:0}
+p{color:#a4afa8;line-height:1.5}
+.avatar{width:70px;height:70px;border-radius:50%;background:#20d879;color:#06140b;display:flex;align-items:center;justify-content:center;font-size:29px;font-weight:bold;margin-bottom:18px}
+.info{background:#080d09;border-radius:10px;padding:14px;margin-top:10px;color:#a4afa8}
+.info span{color:#20d879}
+input{width:100%;padding:14px;background:#080d09;color:white;border:1px solid #34463a;border-radius:10px;margin:10px 0}
+button{cursor:pointer}
+.action{width:100%;padding:14px;margin-top:12px;background:#20d879;border:0;border-radius:10px;font-weight:bold}
+.setting{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid #26342b}
+.setting:last-child{border:0}
+input[type=checkbox]{width:19px;accent-color:#20d879}
+.logout{display:block;text-align:center;color:#20d879;margin-top:20px;text-decoration:none}
+.navigation{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);width:calc(100% - 30px);max-width:450px;background:#111713;border:1px solid #2a3b30;border-radius:17px;display:flex;padding:9px;gap:7px}
+.navigation button{flex:1;background:transparent;border:0;color:#89968d;padding:13px 5px;border-radius:11px;font-size:12px}
+.navigation button.active{background:#1b3023;color:#20d879}
+.profile-card {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.avatar {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: #123d2b;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    font-weight: bold;
+}
+
+.profile-info {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 25px;
+}
+
+.profile-info div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.profile-info span {
+    color: #999;
+    font-size: 13px;
+}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 15px;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.page {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.card {
+    width: 100%;
+    border-radius: 18px;
+    margin-bottom: 15px;
+}
+
+button {
+    cursor: pointer;
+    max-width: 100%;
+}
+
+input {
+    max-width: 100%;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    .navigation {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        z-index: 100;
+        padding: 12px;
+        background: #101010;
+    }
+
+    body {
+        padding-bottom: 85px;
+    }
+}
+.page {
+    display: none;
+    animation: fadeIn 0.25s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="logo">VANTA</div>
+
+<section class="page active" id="home">
+<div class="card">
+<h2>Главная</h2>
+<p>Добро пожаловать в VANTA.</p>
+<p>Твоё личное цифровое пространство.</p>
+</div>
+<div class="card">
+<h2>Возможности</h2>
+<p>Управление профилем и настройками приложения находится в нижнем меню.</p>
+</div>
+</section>
+
+<section class="page" id="profile">
+
+    <div class="card profile-card">
+        <div class="avatar">V</div>
+
+        <h2 id="username">Пользователь</h2>
+        <p>Демонстрационный профиль</p>
+
+        <div class="profile-info">
+            <div>
+                <span>Статус</span>
+                <strong>Активен</strong>
+            </div>
+
+            <div>
+                <span>Аккаунт</span>
+                <strong>Demo</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Информация</h3>
+        <p>Это тестовый профиль приложения VANTA.</p>
+    </div>
+
+</section>
+
+<section class="page" id="settings">
+<div class="card">
+<h2>Настройки</h2>
+<div class="setting">
+    <span>Уведомления</span>
+    <input id="notifications" type="checkbox"
+           onchange="saveSettings()">
+</div>
+
+<div class="setting">
+    <span>Анимации</span>
+    <input id="animations" type="checkbox"
+           onchange="saveSettings()">
+</div>
+
+<div class="setting">
+    <span>Демо-режим</span>
+    <input id="demoMode" type="checkbox"
+           onchange="saveSettings()">
+</div>
+</div>
+<div class="card">
+<h2>О приложении</h2>
+<p>VANTA Demo</p>
+<p>Версия 1.0.0</p>
+</div>
+</section>
+</div>
+
+<nav class="navigation">
+<button class="active" onclick="showPage('home',this)">Главная</button>
+<button onclick="showPage('profile',this)">Профиль</button>
+<button onclick="showPage('settings',this)">Настройки</button>
+</nav>
+
+<script>
+function showPage(page, button) {
+    document.querySelectorAll(".page").forEach(el => {
+        el.classList.remove("active");
+    });
+
+    const selectedPage = document.getElementById(page);
+
+    if (selectedPage) {
+        selectedPage.classList.add("active");
+    }
+
+    document.querySelectorAll(".navigation button").forEach(el => {
+        el.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+function loadSettings() {
+    const saved = localStorage.getItem("appSettings");
+
+    if (!saved) return;
+
+    const settings = JSON.parse(saved);
+
+    document.getElementById("notifications").checked = settings.notifications;
+    document.getElementById("animations").checked = settings.animations;
+    document.getElementById("demoMode").checked = settings.demo_mode;
+}
+
+window.addEventListener("DOMContentLoaded", loadSettings);
+function logout() {
+    localStorage.removeItem("appSettings");
+    alert("Настройки демонстрации сброшены");
+    location.reload();
+}
+</script>
+</body>
+</html>
